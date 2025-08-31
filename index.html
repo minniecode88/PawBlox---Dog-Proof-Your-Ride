@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawBlox - Dog Proof Your Ride</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2F4F4F;
+            --secondary: #8DB596;
+            --accent: #FF6B6B;
+            --light: #F9F7F7;
+            --dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(141, 181, 150, 0.8) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232F4F4F"/><path d="M0 0L100 100" stroke="%238DB596" stroke-width="2"/><path d="M100 0L0 100" stroke="%238DB596" stroke-width="2"/></svg>');
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        /* Features Section */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-img {
+            height: 200px;
+            background-color: #e0f0e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            overflow: hidden;
+        }
+        
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .feature-content {
+            padding: 1.5rem;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            background-color: #f5f5f5;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: 0;
+            width: 50%;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        /* Testimonials */
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            display: none;
+        }
+        
+        .testimonial.active {
+            display: block;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background-color: #e0f0e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            overflow: hidden;
+        }
+        
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .testimonial-dot.active {
+            background-color: var(--secondary);
+        }
+        
+        /* Rewards Section */
+        .rewards {
+            background-color: #f5f5f5;
+        }
+        
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .reward-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .reward-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reward-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+        
+        .reward-header h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .reward-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .reward-content {
+            padding: 1.5rem;
+        }
+        
+        .reward-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .reward-features li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .reward-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .reward-card.popular::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 0 0 0 10px;
+        }
+        
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            cursor: pointer;
+            padding: 1rem 0;
+            position: relative;
+            padding-right: 2rem;
+        }
+        
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+        
+        .faq-item.active .faq-question::after {
+            content: '-';
+        }
+        
+        .faq-answer {
+            padding-bottom: 1rem;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .cta h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin-right: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+            padding-top: 6rem;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* About Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background-color: #e0f0e3;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-info {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .contact-info h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        
+        /* Blog Page */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .blog-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-image {
+            height: 200px;
+            background-color: #e0f0e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-excerpt {
+            margin-bottom: 1rem;
+        }
+        
+        .read-more {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .read-more::after {
+            content: '→';
+            margin-left: 5px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 1rem;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: white;
+                transition: left 0.3s;
+                z-index: 999;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 1rem auto;
+                width: 80%;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <rect width="40" height="40" fill="#2F4F4F" rx="5"/>
+                    <path d="M10 15L20 5L30 15V30H10V15Z" fill="#8DB596"/>
+                    <circle cx="20" cy="15" r="5" fill="#FF6B6B"/>
+                    <circle cx="15" cy="25" r="2" fill="#F9F7F7"/>
+                    <circle cx="25" cy="25" r="2" fill="#F9F7F7"/>
+                </svg>
+                <div class="logo-text">PawBlox</div>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="products">Products</a></li>
+                    <li><a href="#" data-page="blog">Blog</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Dog Proof Your Ride with PawBlox</h1>
+                <p>The revolutionary car seat protection system that keeps your dog safe and your car clean. Join our Kickstarter campaign and be among the first to get PawBlox at special early bird prices!</p>
+                <div class="hero-buttons">
+                    <a href="#rewards" class="btn">Back This Project</a>
+                    <a href="#video" class="btn btn-outline">Watch Video</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why PawBlox?</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <rect x="100" y="50" width="200" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <circle cx="200" cy="125" r="40" fill="#8DB596"/>
+                                <path d="M180 115L195 130L220 105" stroke="white" stroke-width="5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Ultimate Protection</h3>
+                            <p>PawBlox creates a protective barrier that prevents scratches, dirt, and fur from reaching your car seats.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <rect x="50" y="75" width="120" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <rect x="230" y="75" width="120" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <path d="M170 125H230" stroke="#2F4F4F" stroke-width="3"/>
+                                <circle cx="170" cy="125" r="10" fill="#FF6B6B"/>
+                                <circle cx="230" cy="125" r="10" fill="#FF6B6B"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Easy Installation</h3>
+                            <p>Set up in seconds with our innovative locking system. No tools required, just secure and go!</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <circle cx="200" cy="150" r="70" fill="#8DB596"/>
+                                <path d="M180 140C180 120 200 110 220 130" stroke="white" stroke-width="5" fill="none"/>
+                                <path d="M170 160C190 180 210 180 230 160" stroke="white" stroke-width="5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Dog Comfort</h3>
+                            <p>Made with premium, non-toxic materials that provide comfort for your pet during travel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How PawBlox Works</h2>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Place in Car</h3>
+                        <p>Position the PawBlox system on your car seats according to your vehicle's configuration.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Secure Locks</h3>
+                        <p>Engage the patented locking mechanism to create a secure, stable protective surface.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Enjoy the Ride</h3>
+                        <p>Travel worry-free with your furry friend, knowing your car is protected from mess and damage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Dog Owners Say</h2>
+                </div>
+                <div class="testimonials-container">
+                    <div class="testimonial active">
+                        <div class="testimonial-img">
+                            <svg width="80" height="80" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="40" fill="#8DB596"/>
+                                <circle cx="40" cy="35" r="15" fill="white"/>
+                                <path d="M25 60C25 45 35 40 40 40C45 40 55 45 55 60" fill="white"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"My golden retriever used to destroy my car seats on every trip. Since getting PawBlox, my car stays clean and my dog is much more comfortable during rides!"</p>
+                        <p class="testimonial-author">- Sarah J., Dog Mom</p>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-img">
+                            <svg width="80" height="80" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="40" fill="#8DB596"/>
+                                <circle cx="40" cy="35" r="15" fill="white"/>
+                                <path d="M25 60C25 45 35 40 40 40C45 40 55 45 55 60" fill="white"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"As a professional dog walker, I'm constantly transporting dogs in my van. PawBlox has been a game-changer for protecting my vehicle and keeping my clients happy."</p>
+                        <p class="testimonial-author">- Michael T., Professional Dog Walker</p>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-img">
+                            <svg width="80" height="80" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="40" fill="#8DB596"/>
+                                <circle cx="40" cy="35" r="15" fill="white"/>
+                                <path d="M25 60C25 45 35 40 40 40C45 40 55 45 55 60" fill="white"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"Installation was incredibly easy, and the peace of mind I get knowing my new car's interior is protected is priceless. Highly recommend for any dog owner!"</p>
+                        <p class="testimonial-author">- Jessica L., Labrador Owner</p>
+                    </div>
+                    <div class="testimonial-nav">
+                        <div class="testimonial-dot active" data-index="0"></div>
+                        <div class="testimonial-dot" data-index="1"></div>
+                        <div class="testimonial-dot" data-index="2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rewards Section -->
+        <section id="rewards" class="section rewards">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Kickstarter Rewards</h2>
+                    <p>Choose your pledge level and be among the first to get PawBlox</p>
+                </div>
+                <div class="rewards-grid">
+                    <div class="reward-card">
+                        <div class="reward-header">
+                            <h3>Early Bird</h3>
+                            <div class="reward-price">$49</div>
+                            <p>Limited to first 100 backers</p>
+                        </div>
+                        <div class="reward-content">
+                            <p>Get one PawBlox set at a special early bird price.</p>
+                            <ul class="reward-features">
+                                <li>1x PawBlox System</li>
+                                <li>Early Delivery</li>
+                                <li>Kickstarter Exclusive Price</li>
+                            </ul>
+                            <a href="#" class="btn">Select Reward</a>
+                        </div>
+                    </div>
+                    <div class="reward-card popular">
+                        <div class="reward-header">
+                            <h3>Super Backer</h3>
+                            <div class="reward-price">$89</div>
+                            <p>Most Popular</p>
+                        </div>
+                        <div class="reward-content">
+                            <p>Perfect for two-door cars or if you want a spare.</p>
+                            <ul class="reward-features">
+                                <li>2x PawBlox Systems</li>
+                                <li>Early Delivery</li>
+                                <li>Special Thank You Note</li>
+                                <li>Kickstarter Exclusive Price</li>
+                            </ul>
+                            <a href="#" class="btn">Select Reward</a>
+                        </div>
+                    </div>
+                    <div class="reward-card">
+                        <div class="reward-header">
+                            <h3>Family Pack</h3>
+                            <div class="reward-price">$129</div>
+                            <p>Best Value</p>
+                        </div>
+                        <div class="reward-content">
+                            <p>Ideal for families with multiple dogs or larger vehicles.</p>
+                            <ul class="reward-features">
+                                <li>3x PawBlox Systems</li>
+                                <li>Early Delivery</li>
+                                <li>Special Thank You Note</li>
+                                <li>Exclusive PawBlox Sticker Pack</li>
+                                <li>Kickstarter Exclusive Price</li>
+                            </ul>
+                            <a href="#" class="btn">Select Reward</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">When will PawBlox ship?</div>
+                        <div class="faq-answer">
+                            <p>We expect to begin shipping in March 2024, pending the success of our Kickstarter campaign. Backers will receive their rewards in the order they pledged.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What sizes does PawBlox come in?</div>
+                        <div class="faq-answer">
+                            <p>PawBlox is designed to fit most car seats. We offer two sizes: Standard (for regular sedans and SUVs) and XL (for trucks and larger vehicles).</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Is PawBlox easy to clean?</div>
+                        <div class="faq-answer">
+                            <p>Yes! PawBlox is made with waterproof, wipeable material. Simply remove from your car and wipe clean with a damp cloth. For deeper cleans, it's machine washable.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">How does the Kickstarter process work?</div>
+                        <div class="faq-answer">
+                            <p>Kickstarter is an all-or-nothing platform. This means we must reach our funding goal to receive any funds. If we're successful, your card will be charged when the campaign ends. If not, you won't be charged.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Help Us Make PawBlox a Reality</h2>
+                <p>By backing our project, you're not just getting an innovative product—you're helping bring a solution to dog owners everywhere.</p>
+                <a href="#rewards" class="btn">Back This Project Now</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <div class="section">
+                <div class="section-title">
+                    <h2>About PawBlox</h2>
+                </div>
+                <div class="about-content">
+                    <div>
+                        <h3>Our Story</h3>
+                        <p>PawBlox was born out of frustration with existing car seat protectors that were either ineffective, difficult to install, or uncomfortable for our furry friends.</p>
+                        <p>As dog owners ourselves, we struggled to find a solution that would protect our car interiors while keeping our dogs safe and comfortable during travel. After trying countless products that promised the world but delivered little, we decided to create our own solution.</p>
+                        <p>After two years of research, development, and testing with hundreds of dogs of all breeds and sizes, we created PawBlox - the ultimate car protection system for dog owners.</p>
+                    </div>
+                    <div class="about-image">
+                        <svg width="100%" height="100%" viewBox="0 0 400 400">
+                            <rect width="400" height="400" fill="#e0f0e3"/>
+                            <circle cx="200" cy="200" r="100" fill="#8DB596"/>
+                            <rect x="150" y="150" width="100" height="100" fill="#2F4F4F"/>
+                            <path d="M180 180L220 220M220 180L180 220" stroke="#FF6B6B" stroke-width="5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <h2>Our Team</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <circle cx="200" cy="120" r="60" fill="#8DB596"/>
+                                <rect x="150" y="180" width="100" height="80" fill="#2F4F4F"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Sarah Johnson</h3>
+                            <p>Founder & CEO</p>
+                            <p>Dog lover and product designer with 10+ years of experience in pet products.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <circle cx="200" cy="120" r="60" fill="#8DB596"/>
+                                <rect x="150" y="180" width="100" height="80" fill="#2F4F4F"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Michael Chen</h3>
+                            <p>Head of Engineering</p>
+                            <p>Materials engineer specializing in pet-safe, durable materials for automotive applications.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <circle cx="200" cy="120" r="60" fill="#8DB596"/>
+                                <rect x="150" y="180" width="100" height="80" fill="#2F4F4F"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Emily Rodriguez</h3>
+                            <p>Head of Marketing</p>
+                            <p>Digital marketing expert with a passion for connecting pet products with their perfect humans.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <div class="container">
+            <div class="section">
+                <div class="section-title">
+                    <h2>Our Products</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <rect x="100" y="50" width="200" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <circle cx="200" cy="125" r="40" fill="#8DB596"/>
+                                <path d="M180 115L195 130L220 105" stroke="white" stroke-width="5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>PawBlox Standard</h3>
+                            <p>Our flagship product designed for most sedans and SUVs. Fits perfectly in standard car seats.</p>
+                            <p class="reward-price">$59.99</p>
+                            <a href="#" class="btn">Pre-order Now</a>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <rect x="80" y="40" width="240" height="170" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <circle cx="200" cy="125" r="50" fill="#8DB596"/>
+                                <path d="M175 110L200 135L225 100" stroke="white" stroke-width="5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>PawBlox XL</h3>
+                            <p>Extra large version for trucks, vans, and larger vehicles. Provides maximum coverage.</p>
+                            <p class="reward-price">$79.99</p>
+                            <a href="#" class="btn">Pre-order Now</a>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <rect x="100" y="50" width="200" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <circle cx="150" cy="100" r="20" fill="#FF6B6B"/>
+                                <circle cx="250" cy="100" r="20" fill="#FF6B6B"/>
+                                <circle cx="150" cy="150" r="20" fill="#FF6B6B"/>
+                                <circle cx="250" cy="150" r="20" fill="#FF6B6B"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Accessory Pack</h3>
+                            <p>Additional connectors, extenders, and cleaning supplies to keep your PawBlox in perfect condition.</p>
+                            <p class="reward-price">$29.99</p>
+                            <a href="#" class="btn">Pre-order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <h2>Technical Specifications</h2>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-content">
+                        <ul class="reward-features">
+                            <li><strong>Material:</strong> Premium, non-toxic, waterproof fabric with reinforced stitching</li>
+                            <li><strong>Size (Standard):</strong> 55" x 55" (140cm x 140cm)</li>
+                            <li><strong>Size (XL):</strong> 65" x 65" (165cm x 165cm)</li>
+                            <li><strong>Weight:</strong> 2.2 lbs (1 kg)</li>
+                            <li><strong>Installation:</strong> Tool-free, under 60 seconds</li>
+                            <li><strong>Compatibility:</strong> Fits all car types - sedans, SUVs, trucks, and vans</li>
+                            <li><strong>Care:</strong> Machine washable (cold), tumble dry low</li>
+                            <li><strong>Warranty:</strong> 2-year manufacturer warranty</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Page -->
+    <div id="blog" class="page">
+        <div class="container">
+            <div class="section">
+                <div class="section-title">
+                    <h2>Latest from Our Blog</h2>
+                </div>
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <rect x="100" y="50" width="200" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <circle cx="200" cy="125" r="40" fill="#8DB596"/>
+                                <path d="M180 115L195 130L220 105" stroke="white" stroke-width="5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-date">October 15, 2023</div>
+                            <h3>5 Ways to Make Car Travel Safer for Your Dog</h3>
+                            <p class="blog-excerpt">Traveling with your furry friend can be enjoyable for both of you if you follow these safety tips...</p>
+                            <a href="#" class="read-more">Read more</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <circle cx="200" cy="150" r="70" fill="#8DB596"/>
+                                <path d="M180 140C180 120 200 110 220 130" stroke="white" stroke-width="5" fill="none"/>
+                                <path d="M170 160C190 180 210 180 230 160" stroke="white" stroke-width="5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-date">October 8, 2023</div>
+                            <h3>How We Designed PawBlox for Maximum Comfort</h3>
+                            <p class="blog-excerpt">Discover the design process behind creating a car protection system that prioritizes your dog's comfort...</p>
+                            <a href="#" class="read-more">Read more</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#e0f0e3"/>
+                                <rect x="50" y="75" width="120" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <rect x="230" y="75" width="120" height="150" fill="white" stroke="#2F4F4F" stroke-width="3"/>
+                                <path d="M170 125H230" stroke="#2F4F4F" stroke-width="3"/>
+                                <circle cx="170" cy="125" r="10" fill="#FF6B6B"/>
+                                <circle cx="230" cy="125" r="10" fill="#FF6B6B"/>
+                            </svg>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-date">October 1, 2023</div>
+                            <h3>The Ultimate Guide to Cleaning Pet Hair from Your Car</h3>
+                            <p class="blog-excerpt">Tired of spending hours cleaning dog hair from your car? These pro tips will make the process much easier...</p>
+                            <a href="#" class="read-more">Read more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="section">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Have questions about PawBlox? We'd love to hear from you!</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <div class="info-item">
+                            <div class="info-icon">📧</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>support@pawblox.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>(800) 555-PAWS</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Dogwood Ave, Petville, PA 12345</p>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#">[FB]</a>
+                            <a href="#">[IG]</a>
+                            <a href="#">[TT]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>About PawBlox</h3>
+                    <p>PawBlox was created by dog lovers who were tired of ruined car interiors. Our mission is to help dog owners travel safely and cleanly with their furry friends.</p>
+                    <div class="social-links">
+                        <a href="#">[FB]</a>
+                        <a href="#">[IG]</a>
+                        <a href="#">[TT]</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="about">About</a></li>
+                        <li><a href="#" data-page="products">Products</a></li>
+                        <li><a href="#" data-page="blog">Blog</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email: support@pawblox.com</li>
+                        <li>Phone: (800) 555-PAWS</li>
+                        <li>Address: 123 Dogwood Ave, Petville, PA 12345</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PawBlox. All rights reserved. | Kickstarter campaign prototype</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Page Navigation
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('nav a, .footer-col a');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                const targetPage = link.getAttribute('data-page');
+                if (!targetPage) return;
+                
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Close mobile menu if open
+                nav.classList.remove('active');
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = dot.getAttribute('data-index');
+                
+                // Remove active class from all testimonials and dots
+                testimonials.forEach(t => t.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('active'));
+                
+                // Add active class to selected testimonial and dot
+                testimonials[index].classList.add('active');
+                dot.classList.add('active');
+            });
+        });
+        
+        // Auto-rotate testimonials
+        let testimonialIndex = 0;
+        setInterval(() => {
+            testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+            
+            testimonials.forEach(t => t.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            
+            testimonials[testimonialIndex].classList.add('active');
+            dots[testimonialIndex].classList.add('active');
+        }, 5000);
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
